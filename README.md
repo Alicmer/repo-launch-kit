@@ -14,13 +14,13 @@ repo-launch-kit is an Agent Skill plus a small CLI. Point it at a checkout. It r
 
 ## Install
 
-After the repository is published under Alicmer, install the skill with:
+Install the skill with:
 
 ```bash
 npx skills add Alicmer/repo-launch-kit
 ```
 
-Until then, clone this repository and install from the local directory:
+Or clone this repository and install from the local directory:
 
 ```bash
 git clone https://github.com/Alicmer/repo-launch-kit.git
