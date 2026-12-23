@@ -1,0 +1,4 @@
+$ node bin/cover-skill.js render --title "把复杂的事讲清楚" --subtitle "一份给创作者的写作方法" --kicker "十二月刊" --size xhs --style editorial --out cover.png
+cover.png
+
+source: captured

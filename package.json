@@ -1,0 +1,36 @@
+{
+  "name": "repo-launch-kit",
+  "version": "0.1.0",
+  "description": "Local Agent Skill and CLI that turns a repository into README banners, social cards, a terminal demo, and bilingual launch drafts.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alicmer/repo-launch-kit.git"
+  },
+  "homepage": "https://github.com/Alicmer/repo-launch-kit",
+  "bin": {
+    "repo-launch-kit": "./bin/repo-launch-kit.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "fonts",
+    "licenses",
+    "SKILL.md",
+    "skills",
+    "README.md",
+    "README.zh-CN.md"
+  ],
+  "scripts": {
+    "launch": "node ./bin/repo-launch-kit.js launch",
+    "gallery": "node ./scripts/gallery.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright": "^1.49.1"
+  }
+}

@@ -1,0 +1,15 @@
+$ hege samples/acceptable.py
+hege quality gate
+target: samples/acceptable.py
+files: 1
+languages: python
+score: 100/100 (minimum 75)
+verdict: PASS / 合格
+
+Reasons:
+- No blocking findings and score 100 meets the minimum of 75.
+
+Notes:
+- No tests executed. Syntax compile is the default smoke check.
+
+source: captured

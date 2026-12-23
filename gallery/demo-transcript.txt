@@ -1,0 +1,10 @@
+$ node bin/repo-launch-kit.js launch ./hege --out-dir launch-kit
+launch-kit/banner-launch-1280x640.png
+launch-kit/banner-paper-1280x640.png
+launch-kit/social-1280x640.png
+launch-kit/social-1200x630.png
+launch-kit/demo.gif
+launch-kit/launch-post.en.md
+launch-kit/launch-post.zh-CN.md
+
+source: readme

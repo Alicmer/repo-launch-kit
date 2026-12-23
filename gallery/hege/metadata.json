@@ -1,0 +1,31 @@
+{
+  "root": "/tmp/demo-repos/hege",
+  "name": "hege",
+  "folder": "hege",
+  "owner": "Alicmer",
+  "repo": "hege",
+  "url": "https://github.com/Alicmer/hege",
+  "description": "Local quality gate that checks whether source code is acceptable (合格).",
+  "tagline": "hege is a local quality gate for source code.",
+  "version": "0.2.0",
+  "license": "MIT",
+  "language": "Python",
+  "cli": "hege",
+  "install": "pip install -e .",
+  "demoCommand": "hege samples/acceptable.py",
+  "features": [
+    "Syntax / parse for Python, JavaScript, and TypeScript",
+    "Unused imports",
+    "Placeholder leftovers such as TODO, FIXME, and ... existing code ...",
+    "Invented names and hallucinated standard-library or JavaScript APIs",
+    "Missing error handling around common I/O and parse calls",
+    "Swallowed exceptions (except: pass, empty catch)"
+  ],
+  "readmePath": "README.md",
+  "paragraphs": [
+    "hege is a local quality gate for source code. The name is the Chinese word 合格: acceptable, fit to use.",
+    "AI tools now write a large share of everyday code. The useful question is whether that code is acceptable. hege answers with deterministic checks that run on your machine, without a paid API.",
+    "A failing sample produces a matching 不合格 card: docs/report-card-fail.png.",
+    "A file or directory is acceptable when all of the following are true:"
+  ]
+}

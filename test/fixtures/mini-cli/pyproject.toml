@@ -1,0 +1,8 @@
+[project]
+name = "lantern"
+version = "0.3.1"
+description = "Local search for a folder of notes."
+license = { text = "MIT" }
+
+[project.scripts]
+lantern = "lantern.cli:main"

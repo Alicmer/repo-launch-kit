@@ -1,0 +1,31 @@
+{
+  "root": "/tmp/demo-repos/cover-skill",
+  "name": "cover-skill",
+  "folder": "cover-skill",
+  "owner": "Alicmer",
+  "repo": "cover-skill",
+  "url": "https://github.com/Alicmer/cover-skill",
+  "description": "Local Agent Skill and renderer for Chinese-typography covers and posters.",
+  "tagline": "Local Chinese covers and posters for Xiaohongshu, Douyin, Bilibili, and WeChat — real fonts, exact platform sizes, no paid API.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "language": "JavaScript",
+  "cli": "cover-skill",
+  "install": "npm install",
+  "demoCommand": "node bin/cover-skill.js render --title \"把复杂的事讲清楚\" --subtitle \"一份给创作者的写作方法\" --kicker \"十二月刊\" --size xhs --style editorial --out cover.png",
+  "features": [
+    "xhs · Xiaohongshu 3:4",
+    "douyin · Douyin / video 9:16",
+    "bilibili · Bilibili 16:10",
+    "wechat · WeChat official account header",
+    "wechat-wide · WeChat 2.35:1",
+    "square · 1:1"
+  ],
+  "readmePath": "README.md",
+  "paragraphs": [
+    "Local Chinese covers and posters for Xiaohongshu, Douyin, Bilibili, and WeChat — real fonts, exact platform sizes, no paid API.",
+    "cover-skill is an Agent Skill plus a small renderer. Give it a title, a platform size, and a style. It writes a PNG with bundled Chinese display fonts, automatic line breaks, and safe areas for each platform. An optional photo can sit behind the title.",
+    "After the repository is published under Alicmer, install the skill with the skills CLI:",
+    "That command clones the GitHub repository and installs SKILL.md. Until the repo is public, or if the CLI cannot reach GitHub, clone it and install from the local directory:"
+  ]
+}
