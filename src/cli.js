@@ -1,4 +1,5 @@
 import path from "node:path";
+import { attachVisuals } from "./assets.js";
 import { inspectRepo } from "./inspect.js";
 import { launchRepo } from "./launch.js";
 import { BANNER_STYLES, VERSION } from "./paths.js";
@@ -40,17 +41,20 @@ Read a local repository and generate launch visuals. Nothing is posted.
 
 Usage:
   repo-launch-kit inspect [repo]
-  repo-launch-kit banner [repo] [--style launch] [--size 1280x640] [--out banner.png]
-  repo-launch-kit social [repo] [--size 1280x640|1200x630] [--out social.png]
-  repo-launch-kit demo [repo] [--out-dir out] [--capture]
+  repo-launch-kit banner [repo] [--style launch] [--size 1280x640] [--preview a.png,b.png] [--out banner.png]
+  repo-launch-kit social [repo] [--size 1280x640|1200x630] [--preview a.png,b.png] [--out social.png]
+  repo-launch-kit demo [repo] [--out-dir out] [--capture] [--result path.png]
   repo-launch-kit posts [repo] [--out-dir out]
-  repo-launch-kit launch [repo] [--out-dir out] [--capture]
+  repo-launch-kit launch [repo] [--out-dir out] [--capture] [--preview a.png,b.png] [--result path.png]
   repo-launch-kit styles
 
 Styles: ${BANNER_STYLES.join(", ")}
 Banner sizes: 1280x640, 1500x500
 Social sizes: 1280x640, 1200x630
 
+--preview puts the project's own images on banners and social cards.
+--result is the image revealed at the end of the demo GIF.
+If those flags are omitted, obvious gallery, docs, and --out images are used.
 --capture runs the demo command in the target repo and uses its real output.
 Leave it off unless you trust that repository.
 `;
@@ -58,6 +62,14 @@ Leave it off unless you trust that repository.
 
 function repoArg(args) {
   return path.resolve(args._[1] || ".");
+}
+
+function visualOptions(args) {
+  return {
+    preview: args.preview,
+    result: args.result,
+    command: args.command,
+  };
 }
 
 export async function main(argv) {
@@ -84,6 +96,7 @@ export async function main(argv) {
 
   if (command === "banner") {
     const meta = inspectRepo(repoArg(args));
+    attachVisuals(meta, visualOptions(args));
     const style = args.style || "launch";
     if (!BANNER_STYLES.includes(style)) throw new Error(`Unknown style "${style}"`);
     const size = parseSize(args.size || "1280x640");
@@ -104,6 +117,7 @@ export async function main(argv) {
 
   if (command === "social") {
     const meta = inspectRepo(repoArg(args));
+    attachVisuals(meta, visualOptions(args));
     const size = parseSize(args.size || "1280x640");
     const out = path.resolve(args.out || `social-${size.id}.png`);
     try {
@@ -122,9 +136,14 @@ export async function main(argv) {
 
   if (command === "demo") {
     const meta = inspectRepo(repoArg(args));
+    attachVisuals(meta, visualOptions(args));
     const outDir = path.resolve(args["out-dir"] || args.out || "launch-kit");
     try {
-      const demo = await renderDemo(meta, outDir, { capture: Boolean(args.capture), command: args.command });
+      const demo = await renderDemo(meta, outDir, {
+        capture: Boolean(args.capture),
+        command: args.command,
+        result: args.result,
+      });
       process.stdout.write(`${demo.gif}\n${demo.mp4}\n`);
     } finally {
       await closeBrowser();
@@ -154,6 +173,8 @@ export async function main(argv) {
       command: args.command,
       title: args.title,
       tagline: args.tagline,
+      preview: args.preview,
+      result: args.result,
     });
     process.stdout.write(`${result.outDir}\n`);
     for (const file of result.written) process.stdout.write(`${file}\n`);

@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { findPreviewImages, findResultImage, parseImageList } from "./assets.js";
 import { renderDemo } from "./demo.js";
 import { bannerHtml, socialHtml } from "./html.js";
 import { inspectRepo } from "./inspect.js";
@@ -12,6 +13,10 @@ export async function launchRepo(repoPath, options = {}) {
   const meta = inspectRepo(repoPath);
   if (options.title) meta.name = options.title;
   if (options.tagline) meta.tagline = options.tagline;
+  if (options.command) meta.demoCommand = options.command;
+  const preview = parseImageList(options.preview, meta.root);
+  meta.preview = preview.length ? preview : findPreviewImages(meta.root, 3);
+  meta.result = "";
   const outDir = path.resolve(options.out || path.join(meta.root, "launch-kit"));
   ensureDir(outDir);
 
@@ -20,6 +25,20 @@ export async function launchRepo(repoPath, options = {}) {
   const written = [];
 
   try {
+    if (options.demo !== false) {
+      const demo = await renderDemo(meta, outDir, {
+        capture: Boolean(options.capture),
+        command: options.command,
+        result: options.result,
+        output: options.output,
+      });
+      written.push(demo.gif, demo.mp4, path.join(outDir, "demo-transcript.txt"));
+      if (demo.reveal && fs.existsSync(demo.reveal)) written.push(demo.reveal);
+      if (demo.result) meta.result = demo.result;
+    } else {
+      meta.result = findResultImage(meta, options);
+    }
+
     for (const style of styles) {
       const file = path.join(outDir, `banner-${style}-${bannerSize.id}.png`);
       await renderHtmlToPng({
@@ -52,14 +71,6 @@ export async function launchRepo(repoPath, options = {}) {
         outPath: file,
       });
       written.push(file);
-    }
-
-    if (options.demo !== false) {
-      const demo = await renderDemo(meta, outDir, {
-        capture: Boolean(options.capture),
-        command: options.command,
-      });
-      written.push(demo.gif, demo.mp4, path.join(outDir, "demo-transcript.txt"));
     }
 
     const enPath = path.join(outDir, "launch-post.en.md");

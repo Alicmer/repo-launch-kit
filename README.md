@@ -1,4 +1,4 @@
-![repo-launch-kit hero](gallery/hero.png)
+![repo-launch-kit banner](gallery/banner-launch-1280x640.png)
 
 # repo-launch-kit
 
@@ -7,6 +7,8 @@ Local launch assets for a repository: README banners, GitHub social cards, a ter
 [中文说明](README.zh-CN.md)
 
 repo-launch-kit is an Agent Skill plus a small CLI. Point it at a checkout. It reads the README, package metadata, and language, then writes the stills and the short demo a launch usually needs.
+
+![repo-launch-kit hero](gallery/hero.png)
 
 ![Terminal demo of repo-launch-kit](gallery/demo.gif)
 
@@ -51,16 +53,18 @@ Other commands:
 
 ```bash
 node bin/repo-launch-kit.js inspect /path/to/repo
-node bin/repo-launch-kit.js banner /path/to/repo --style paper --size 1500x500 --out banner.png
-node bin/repo-launch-kit.js social /path/to/repo --size 1200x630 --out og.png
-node bin/repo-launch-kit.js demo /path/to/repo --out-dir ./launch-kit
+node bin/repo-launch-kit.js banner /path/to/repo --style paper --size 1500x500 --preview docs/cover.png --out banner.png
+node bin/repo-launch-kit.js social /path/to/repo --size 1200x630 --preview docs/cover.png --out og.png
+node bin/repo-launch-kit.js demo /path/to/repo --out-dir ./launch-kit --result cover.png
 node bin/repo-launch-kit.js posts /path/to/repo --out-dir ./launch-kit
 node bin/repo-launch-kit.js styles
 ```
 
 Banner styles: `launch`, `paper`, `terminal`, `signal`, `split`.
 
-`--capture` runs the demo command inside the target repository and uses the real output. Leave it off unless you trust that code.
+`--preview image1.png,image2.png` places the project's own visuals on the banner and social card. `--result path.png` is the image revealed at the end of the demo. If those flags are omitted, the tool looks for obvious gallery, docs, and `--out` images.
+
+`--capture` runs the demo command inside the target repository and uses the real output. Leave it off unless you trust that code. The demo GIF then pauses on the generated result image.
 
 ## Gallery
 

@@ -6,5 +6,6 @@ launch-kit/social-1200x630.png
 launch-kit/demo.gif
 launch-kit/launch-post.en.md
 launch-kit/launch-post.zh-CN.md
+result: gallery/hege/banner-launch-1280x640.png
 
 source: readme

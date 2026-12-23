@@ -12,7 +12,7 @@
   "language": "Python",
   "cli": "hege",
   "install": "pip install -e .",
-  "demoCommand": "hege samples/acceptable.py",
+  "demoCommand": "hege report samples/acceptable.py --out hege-report",
   "features": [
     "Syntax / parse for Python, JavaScript, and TypeScript",
     "Unused imports",
@@ -27,5 +27,10 @@
     "AI tools now write a large share of everyday code. The useful question is whether that code is acceptable. hege answers with deterministic checks that run on your machine, without a paid API.",
     "A failing sample produces a matching 不合格 card: docs/report-card-fail.png.",
     "A file or directory is acceptable when all of the following are true:"
-  ]
+  ],
+  "preview": [
+    "/tmp/demo-repos/hege/docs/report-card-pass.png",
+    "/tmp/demo-repos/hege/docs/report-card-fail.png"
+  ],
+  "result": "/tmp/demo-repos/hege/hege-report/hege-report.png"
 }

@@ -27,5 +27,11 @@
     "cover-skill is an Agent Skill plus a small renderer. Give it a title, a platform size, and a style. It writes a PNG with bundled Chinese display fonts, automatic line breaks, and safe areas for each platform. An optional photo can sit behind the title.",
     "After the repository is published under Alicmer, install the skill with the skills CLI:",
     "That command clones the GitHub repository and installs SKILL.md. Until the repo is public, or if the CLI cannot reach GitHub, clone it and install from the local directory:"
-  ]
+  ],
+  "preview": [
+    "/tmp/demo-repos/cover-skill/gallery/templates/editorial.png",
+    "/tmp/demo-repos/cover-skill/gallery/templates/impact.png",
+    "/tmp/demo-repos/cover-skill/gallery/templates/swiss.png"
+  ],
+  "result": "/tmp/demo-repos/cover-skill/cover.png"
 }

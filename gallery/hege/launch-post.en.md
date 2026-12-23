@@ -26,7 +26,7 @@ Try it:
 
 ```bash
 pip install -e .
-hege samples/acceptable.py
+hege report samples/acceptable.py --out hege-report
 ```
 
 Repo: https://github.com/Alicmer/hege

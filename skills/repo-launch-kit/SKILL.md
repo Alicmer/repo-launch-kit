@@ -20,6 +20,8 @@ node bin/repo-launch-kit.js launch /path/to/repo --out-dir ./launch-kit
 
 Do not post, tweet, upload a social preview, or send the drafts. Write files and stop.
 
+`--preview image1.png,image2.png` puts the project's own images on banners and social cards. `--result path.png` is the image revealed at the end of the demo.
+
 `--capture` runs the demo command inside the target repo. Leave it off unless the user asked to run that code and the repository is trusted.
 
 Open every generated image before handing it over. Check the project name, the tagline, and any Chinese glyphs.

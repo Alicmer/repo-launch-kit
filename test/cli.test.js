@@ -15,6 +15,8 @@ test("cli help and styles", () => {
   const help = run(["help"]);
   assert.equal(help.status, 0);
   assert.match(help.stdout, /Nothing is posted/);
+  assert.match(help.stdout, /--preview/);
+  assert.match(help.stdout, /--result/);
   const styles = run(["styles"]);
   assert.equal(styles.status, 0);
   assert.match(styles.stdout, /launch/);

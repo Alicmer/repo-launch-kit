@@ -1,4 +1,4 @@
-![repo-launch-kit 主视觉](gallery/hero.png)
+![repo-launch-kit 横幅](gallery/banner-launch-1280x640.png)
 
 # repo-launch-kit
 
@@ -7,6 +7,8 @@
 [English](README.md)
 
 repo-launch-kit 是一个 Agent Skill，外加一个小命令行工具。指向一个仓库后，它会读取 README、包信息和语言，然后写出发布时常用的静帧和短演示。
+
+![repo-launch-kit 主视觉](gallery/hero.png)
 
 ![repo-launch-kit 终端演示](gallery/demo.gif)
 
@@ -51,16 +53,18 @@ node bin/repo-launch-kit.js launch /path/to/repo --out-dir ./launch-kit
 
 ```bash
 node bin/repo-launch-kit.js inspect /path/to/repo
-node bin/repo-launch-kit.js banner /path/to/repo --style paper --size 1500x500 --out banner.png
-node bin/repo-launch-kit.js social /path/to/repo --size 1200x630 --out og.png
-node bin/repo-launch-kit.js demo /path/to/repo --out-dir ./launch-kit
+node bin/repo-launch-kit.js banner /path/to/repo --style paper --size 1500x500 --preview docs/cover.png --out banner.png
+node bin/repo-launch-kit.js social /path/to/repo --size 1200x630 --preview docs/cover.png --out og.png
+node bin/repo-launch-kit.js demo /path/to/repo --out-dir ./launch-kit --result cover.png
 node bin/repo-launch-kit.js posts /path/to/repo --out-dir ./launch-kit
 node bin/repo-launch-kit.js styles
 ```
 
 横幅风格：`launch`、`paper`、`terminal`、`signal`、`split`。
 
-`--capture` 会在目标仓库里运行演示命令，并使用真实输出。只有在你信任那段代码时才打开。
+`--preview image1.png,image2.png` 会把项目自己的图放到横幅和社交卡片上。`--result path.png` 是演示结束时揭开的结果图。不写这两个参数时，工具会查找 gallery、docs 和 `--out` 里明显的图片。
+
+`--capture` 会在目标仓库里运行演示命令，并使用真实输出。只有在你信任那段代码时才打开。演示 GIF 最后会停在生成的结果图上。
 
 ## 样例
 

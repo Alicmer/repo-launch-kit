@@ -41,16 +41,18 @@ Useful commands:
 
 ```bash
 node bin/repo-launch-kit.js inspect /path/to/repo
-node bin/repo-launch-kit.js banner /path/to/repo --style paper --size 1500x500 --out banner.png
-node bin/repo-launch-kit.js social /path/to/repo --size 1200x630 --out og.png
-node bin/repo-launch-kit.js demo /path/to/repo --out-dir ./launch-kit
+node bin/repo-launch-kit.js banner /path/to/repo --style paper --size 1500x500 --preview docs/cover.png --out banner.png
+node bin/repo-launch-kit.js social /path/to/repo --size 1200x630 --preview docs/cover.png --out og.png
+node bin/repo-launch-kit.js demo /path/to/repo --out-dir ./launch-kit --result cover.png
 node bin/repo-launch-kit.js posts /path/to/repo --out-dir ./launch-kit
 node bin/repo-launch-kit.js styles
 ```
 
 Banner styles: `launch`, `paper`, `terminal`, `signal`, `split`.
 
-`--capture` runs the demo command inside the target repo and uses the real output. Leave it off unless the user asked to run that code and the repository is trusted.
+`--preview image1.png,image2.png` puts the project's own images on banners and social cards. `--result path.png` is the image revealed at the end of the demo. Omit them to auto-detect obvious gallery, docs, and `--out` images.
+
+`--capture` runs the demo command inside the target repo and uses the real output. Leave it off unless the user asked to run that code and the repository is trusted. After the command, the demo pauses on the result image.
 
 ## After rendering
 

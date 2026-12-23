@@ -26,7 +26,7 @@ Local quality gate that checks whether source code is acceptable (合格).
 
 ```bash
 pip install -e .
-hege samples/acceptable.py
+hege report samples/acceptable.py --out hege-report
 ```
 
 仓库：https://github.com/Alicmer/hege

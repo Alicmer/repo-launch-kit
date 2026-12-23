@@ -3,7 +3,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { demoHtml } from "./html.js";
+import { findResultImage } from "./assets.js";
+import { DEMO_SIZE, demoHtml } from "./html.js";
 import { getBrowser } from "./render.js";
 import { clampText } from "./util.js";
 
@@ -12,7 +13,7 @@ function runCapture(command, cwd) {
     cwd,
     shell: true,
     encoding: "utf8",
-    timeout: 20000,
+    timeout: 30000,
     env: { ...process.env, NO_COLOR: "1", TERM: "dumb" },
   });
   const text = `${result.stdout || ""}${result.stderr || ""}`
@@ -47,31 +48,41 @@ export function buildTranscript(meta, options = {}) {
     }
   }
   if (!output) output = fallbackOutput(meta);
+  const limit = options.resultLimit || 8;
   const outLines = output
     .split("\n")
-    .map((line) => line.replace(/\t/g, "  "))
+    .map((line) => line.replace(/\t/g, "  ").replace(/\*\*/g, "").replace(/`/g, ""))
     .filter((line, index, all) => !(line === "" && all[index - 1] === ""))
-    .slice(0, 12)
-    .map((line) => clampText(line, 78));
-  return { command, outLines, source };
+    .slice(0, limit)
+    .map((line) => clampText(line, 64));
+  return { command, outLines, source, output };
 }
 
-function framesFor(transcript) {
+function framesFor(transcript, result) {
   const frames = [];
   const typed = [];
-  frames.push({ lines: [{ kind: "prompt", text: "" }], caret: true, hold: 4 });
+  const base = { result, reveal: 0 };
+  frames.push({ ...base, lines: [{ kind: "prompt", text: "" }], caret: true, hold: 4 });
   const command = transcript.command;
   for (let i = 1; i <= command.length; i += 2) {
     typed[0] = command.slice(0, i);
-    frames.push({ lines: [{ kind: "prompt", text: typed[0] }], caret: true, hold: 1 });
+    frames.push({ ...base, lines: [{ kind: "prompt", text: typed[0] }], caret: true, hold: 1 });
   }
-  frames.push({ lines: [{ kind: "prompt", text: command }], caret: false, hold: 6 });
+  frames.push({ ...base, lines: [{ kind: "prompt", text: command }], caret: false, hold: 5 });
   const shown = [{ kind: "prompt", text: command }];
   for (const line of transcript.outLines) {
     shown.push({ kind: "out", text: line });
-    frames.push({ lines: shown.map((item) => ({ ...item })), caret: false, hold: 2 });
+    frames.push({ ...base, lines: shown.map((item) => ({ ...item })), caret: false, hold: 2 });
   }
-  frames.push({ lines: shown.map((item) => ({ ...item })), caret: false, hold: 14 });
+  const done = shown.map((item) => ({ ...item }));
+  if (result) {
+    frames.push({ result, reveal: 0, lines: done, caret: false, hold: 3 });
+    frames.push({ result, reveal: 1, lines: done, caret: false, hold: 2 });
+    frames.push({ result, reveal: 2, lines: done, caret: false, hold: 2 });
+    frames.push({ result, reveal: 3, lines: done, caret: false, hold: 18 });
+  } else {
+    frames.push({ result: "", reveal: 0, lines: done, caret: false, hold: 14 });
+  }
   return frames;
 }
 
@@ -122,12 +133,44 @@ function encode(framesDir, outBase, fps) {
   return { gif, mp4 };
 }
 
+async function waitForPaint(page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(
+      [...document.images].map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              img.onload = resolve;
+              img.onerror = resolve;
+            }),
+      ),
+    );
+  });
+}
+
 export async function renderDemo(meta, outDir, options = {}) {
-  const transcript = buildTranscript(meta, options);
-  const frames = framesFor(transcript);
+  const transcript = buildTranscript(meta, {
+    ...options,
+    resultLimit: options.result || meta.result ? 7 : 10,
+  });
+  const result =
+    options.resultImage ||
+    findResultImage(meta, {
+      result: options.result,
+      command: transcript.command,
+      output: transcript.output,
+    }) ||
+    meta.result ||
+    "";
+  meta.result = result;
+  const frames = framesFor(transcript, result);
   const framesDir = fs.mkdtempSync(path.join(os.tmpdir(), "rlk-demo-"));
   const browser = await getBrowser();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({
+    viewport: { width: DEMO_SIZE.width, height: DEMO_SIZE.height },
+    deviceScaleFactor: 1,
+  });
   let index = 0;
   try {
     for (const frame of frames) {
@@ -135,7 +178,7 @@ export async function renderDemo(meta, outDir, options = {}) {
       const file = path.join(framesDir, "page.html");
       fs.writeFileSync(file, html);
       await page.goto(pathToFileURL(file).href, { waitUntil: "load" });
-      await page.evaluate(() => document.fonts.ready);
+      await waitForPaint(page);
       for (let h = 0; h < frame.hold; h += 1) {
         const shot = path.join(framesDir, `f${String(index).padStart(4, "0")}.png`);
         await page.screenshot({ path: shot, type: "png" });
@@ -147,10 +190,23 @@ export async function renderDemo(meta, outDir, options = {}) {
   }
   fs.mkdirSync(outDir, { recursive: true });
   const encoded = encode(framesDir, path.join(outDir, "demo"), options.fps || 12);
+  const lastFrame = path.join(framesDir, `f${String(Math.max(0, index - 1)).padStart(4, "0")}.png`);
+  if (fs.existsSync(lastFrame)) {
+    fs.copyFileSync(lastFrame, path.join(outDir, "demo-reveal.png"));
+  }
   fs.writeFileSync(
     path.join(outDir, "demo-transcript.txt"),
-    [`$ ${transcript.command}`, ...transcript.outLines, "", `source: ${transcript.source}`, ""].join("\n"),
+    [
+      `$ ${transcript.command}`,
+      ...transcript.outLines,
+      result ? `result: ${path.relative(meta.root, result) || result}` : "",
+      "",
+      `source: ${transcript.source}`,
+      "",
+    ]
+      .filter((line, i, all) => !(line === "" && all[i - 1] === ""))
+      .join("\n"),
   );
   fs.rmSync(framesDir, { recursive: true, force: true });
-  return { ...encoded, transcript };
+  return { ...encoded, transcript, result, reveal: path.join(outDir, "demo-reveal.png") };
 }

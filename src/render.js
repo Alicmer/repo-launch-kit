@@ -49,7 +49,19 @@ export async function renderHtmlToPng({ html, width, height, outPath }) {
   });
   try {
     await page.goto(pathToFileURL(file).href, { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(
+        [...document.images].map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                img.onload = resolve;
+                img.onerror = resolve;
+              }),
+        ),
+      );
+    });
     await page.waitForTimeout(40);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
     await page.screenshot({ path: outPath, type: "png" });
