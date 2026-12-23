@@ -107,6 +107,20 @@ Banners and demos use Inter, Fraunces, JetBrains Mono, and Noto Sans SC. All fou
 - Draft posts keep the language found in the repository. Edit them before anyone publishes.
 - GitHub has no public API for uploading a social preview. Upload the PNG yourself if you want it on the repository.
 
+## Related projects
+
+- [cover-skill](https://github.com/Alicmer/cover-skill) — single Chinese-typography covers for Xiaohongshu, Douyin, Bilibili, and WeChat.
+- [carousel-skill](https://github.com/Alicmer/carousel-skill) — one outline turned into a Xiaohongshu-style multi-image carousel, a cover plus content slides.
+- [recap-skill](https://github.com/Alicmer/recap-skill) — notes, Markdown, or CSV turned into a scroll-driven recap page, a long share image, and social cards.
+- [deck-skill](https://github.com/Alicmer/deck-skill) — a Markdown outline turned into a designed 16:9 slide deck, with PNG slides and a PDF.
+
+## 相关项目
+
+- [cover-skill](https://github.com/Alicmer/cover-skill) — 为小红书、抖音、B站和微信生成单张中文排版封面。
+- [carousel-skill](https://github.com/Alicmer/carousel-skill) — 把一份提纲做成小红书风格的多图轮播：一张封面，加上内容页。
+- [recap-skill](https://github.com/Alicmer/recap-skill) — 把笔记、Markdown 或 CSV 做成可滚动的回顾页、长图和社交卡片。
+- [deck-skill](https://github.com/Alicmer/deck-skill) — 把一份 Markdown 提纲做成 16:9 演示幻灯片，导出每页 PNG 和整套 PDF。
+
 ## License
 
 MIT. See [LICENSE](LICENSE). Bundled fonts stay under the SIL Open Font License 1.1.
